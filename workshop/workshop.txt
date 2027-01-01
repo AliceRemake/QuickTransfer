@@ -1,0 +1,6 @@
+version=1
+title=[MP]QuickTransfer
+description=Speeds up item transfers on Project Zomboid Build 42 multiplayer servers with a server-side speed multiplier (1-1000x, default 1x).
+description=Configure in Sandbox Options. Requires ZombieBuddy.
+tags=Build 42;Multiplayer;QoL
+visibility=public

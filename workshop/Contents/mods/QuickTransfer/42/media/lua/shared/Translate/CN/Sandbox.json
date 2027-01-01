@@ -1,0 +1,5 @@
+{
+  "Sandbox_QuickTransfer": "快速转移",
+  "Sandbox_QuickTransfer_Speed": "速度倍率",
+  "Sandbox_QuickTransfer_Speed_tooltip": "物品转移速度倍率：1 = 原版，2 = 快 2 倍，1000 = 快 1000 倍。默认：1。"
+}

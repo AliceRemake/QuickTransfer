@@ -1,0 +1,5 @@
+{
+  "Sandbox_QuickTransfer": "QuickTransfer",
+  "Sandbox_QuickTransfer_Speed": "Speed",
+  "Sandbox_QuickTransfer_Speed_tooltip": "Transfer speed multiplier: 1 = vanilla, 2 = 2x faster, 1000 = 1000x faster. Default: 1."
+}

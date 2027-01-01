@@ -1,0 +1,13 @@
+name=QuickTransfer
+id=QuickTransfer
+description=Speeds up multiplayer item transfers with a server-side speed multiplier (1-1000x, default 1x). Requires ZombieBuddy.
+poster=poster.png
+icon=icon.png
+author=AliceRemake
+versionMin=42.20.2
+modversion=1.0.0
+require=\ZombieBuddy
+javaJarFile=media/java/QuickTransfer.jar
+javaPkgName=aliceremake.quicktransfer
+ZBVersionMin=2.0.0
+ZBVersionMax=2.99.99

@@ -1,0 +1,28 @@
+name: Fetch latest ZombieBuddy
+description: Download the latest ZombieBuddy.jar release into libs/
+
+inputs:
+  token:
+    description: GitHub token
+    required: true
+
+outputs:
+  tag:
+    description: ZombieBuddy release tag
+    value: ${{ steps.fetch.outputs.tag }}
+
+runs:
+  using: composite
+  steps:
+    - name: Fetch latest ZombieBuddy
+      id: fetch
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+      run: |
+        set -euo pipefail
+        mkdir -p libs
+        tag=$(gh api "repos/zed-0xff/ZombieBuddy/releases?per_page=30" --jq '[.[] | select(.assets | any(.name == "ZombieBuddy.jar"))][0].tag_name')
+        gh release download "$tag" -R zed-0xff/ZombieBuddy -p ZombieBuddy.jar -D libs
+        echo "ZombieBuddy $tag"
+        echo "tag=$tag" >> "$GITHUB_OUTPUT"

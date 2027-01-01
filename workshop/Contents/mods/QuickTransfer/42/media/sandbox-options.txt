@@ -1,0 +1,7 @@
+VERSION = 1,
+
+option QuickTransfer.Speed
+{
+    type = integer, min = 1, max = 1000, default = 1,
+    page = QuickTransfer, translation = QuickTransfer_Speed,
+}

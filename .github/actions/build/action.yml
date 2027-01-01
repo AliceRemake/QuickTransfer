@@ -1,0 +1,52 @@
+name: Build QuickTransfer package
+description: Compile src/, create QuickTransfer.jar and package the workshop release
+
+inputs:
+  zb_tag:
+    description: ZombieBuddy release tag
+    required: true
+
+outputs:
+  version:
+    description: QuickTransfer modversion
+    value: ${{ steps.build.outputs.version }}
+  archive:
+    description: Release package file name
+    value: ${{ steps.build.outputs.archive }}
+  sha256:
+    description: SHA-256 of QuickTransfer.jar
+    value: ${{ steps.build.outputs.sha256 }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: '17'
+
+    - name: Build and package
+      id: build
+      shell: bash
+      env:
+        ZB_TAG: ${{ inputs.zb_tag }}
+      run: |
+        set -euo pipefail
+        version=$(grep '^modversion=' workshop/Contents/mods/QuickTransfer/42/mod.info | cut -d= -f2)
+        archive="QuickTransfer_${version}_ZombieBuddy_${ZB_TAG#v}.tar.gz"
+        mkdir -p build/classes
+        javac --release 17 -encoding UTF-8 -cp libs/ZombieBuddy.jar -d build/classes $(find src -name '*.java')
+        printf 'Manifest-Version: 1.0\r\nImplementation-Title: QuickTransfer\r\nImplementation-Version: %s\r\n\r\n' "$version" > build/MANIFEST.MF
+        jar --create --file build/QuickTransfer.jar --manifest build/MANIFEST.MF -C build/classes .
+        mkdir -p dist/QuickTransfer/Contents/mods/QuickTransfer/42/media/java
+        cp -r workshop/* dist/QuickTransfer/
+        cp build/QuickTransfer.jar dist/QuickTransfer/Contents/mods/QuickTransfer/42/media/java/
+        tar -czf "dist/$archive" -C dist QuickTransfer
+        sha256=$(sha256sum build/QuickTransfer.jar | cut -d' ' -f1)
+        echo "QuickTransfer.jar SHA-256: $sha256"
+        {
+          echo "version=$version"
+          echo "archive=$archive"
+          echo "sha256=$sha256"
+        } >> "$GITHUB_OUTPUT"

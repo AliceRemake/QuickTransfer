@@ -1,0 +1,119 @@
+name: QuickTransfer
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 5 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref_type == 'branch')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch latest ZombieBuddy
+        id: zb
+        uses: ./.github/actions/fetch
+        with:
+          token: ${{ github.token }}
+
+      - name: Build and package
+        id: build
+        uses: ./.github/actions/build
+        with:
+          zb_tag: ${{ steps.zb.outputs.tag }}
+
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.build.outputs.archive }}
+          path: dist/${{ steps.build.outputs.archive }}
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag' && startsWith(github.ref_name, 'v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch latest ZombieBuddy
+        id: zb
+        uses: ./.github/actions/fetch
+        with:
+          token: ${{ github.token }}
+
+      - name: Build and package
+        id: build
+        uses: ./.github/actions/build
+        with:
+          zb_tag: ${{ steps.zb.outputs.tag }}
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          archive="${{ steps.build.outputs.archive }}"
+          sha256="${{ steps.build.outputs.sha256 }}"
+          zb_tag="${{ steps.zb.outputs.tag }}"
+          cat > release-notes.md <<EOF
+          $GITHUB_REF_NAME
+
+          - ZombieBuddy: [$zb_tag](https://github.com/zed-0xff/ZombieBuddy/releases/tag/$zb_tag)
+          - QuickTransfer.jar: \`$sha256\`
+          EOF
+          gh release create "$GITHUB_REF_NAME" "dist/$archive" --title "QuickTransfer $GITHUB_REF_NAME" --notes-file release-notes.md --verify-tag
+
+  watch:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch latest ZombieBuddy
+        id: zb
+        uses: ./.github/actions/fetch
+        with:
+          token: ${{ github.token }}
+
+      - name: Build and package
+        uses: ./.github/actions/build
+        with:
+          zb_tag: ${{ steps.zb.outputs.tag }}
+
+      - name: Report incompatible ZombieBuddy release
+        if: failure() && steps.zb.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="${{ steps.zb.outputs.tag }}"
+          title="ZombieBuddy $tag fails to build"
+          if gh issue list --state open --limit 100 --json title --jq '.[].title' | grep -Fxq "$title"; then
+            echo "Issue already open: $title"
+            exit 0
+          fi
+          gh issue create --title "$title" --body "The latest ZombieBuddy framework release \`$tag\` does not build with QuickTransfer.
+
+          Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
