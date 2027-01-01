@@ -23,7 +23,7 @@ Speeds up item transfers on Project Zomboid Build 42 **multiplayer** servers wit
 ## Install & configure
 
 1. Subscribe to QuickTransfer and ZombieBuddy on Steam Workshop, then enable both in the server's mod list.
-2. Copy `ProjectZomboid64.bat` to `...\steamapps\common\ProjectZomboid\` (next to `ProjectZomboid64.exe`).
+2. Copy `ProjectZomboid64.bat` from `...\steamapps\workshop\content\108600\3867814328\mods\QuickTransfer\42\` to `...\steamapps\common\ProjectZomboid\` (next to `ProjectZomboid64.exe`).
 3. Select **Alternate Launch** in Steam.
 4. Set **Sandbox Options → QuickTransfer → Speed** (integer, `1`–`1000`, default `1`).
 

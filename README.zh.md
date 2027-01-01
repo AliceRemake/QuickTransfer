@@ -23,7 +23,7 @@
 ## 安装与配置
 
 1. 在 Steam 创意工坊订阅 QuickTransfer 和 ZombieBuddy，然后在服务器模组列表中启用两者。
-2. 将 `ProjectZomboid64.bat` 复制到 `...\steamapps\common\ProjectZomboid\`（与 `ProjectZomboid64.exe` 同级）。
+2. 将 `ProjectZomboid64.bat` 从 `...\steamapps\workshop\content\108600\3867814328\mods\QuickTransfer\42\` 复制到 `...\steamapps\common\ProjectZomboid\`（与 `ProjectZomboid64.exe` 同级）。
 3. 在 Steam 中选择 **Alternate Launch**。
 4. 设置 **沙盒选项 → 快速转移 → 速度倍率**（整数，`1`–`1000`，默认 `1`）。
 
