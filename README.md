@@ -1,8 +1,16 @@
+English | [简体中文](README.zh.md)
+
 <p align="center"><img src="workshop/Contents/mods/QuickTransfer/42/icon.png" width="96" alt="QuickTransfer icon"></p>
 
 # QuickTransfer
 
 Speeds up item transfers on Project Zomboid Build 42 **multiplayer** servers with one server-side speed multiplier.
+
+## Who needs it
+
+- **SP**: no.
+- **MP Host**: yes.
+- **MP Client**: no.
 
 ## How it works
 
@@ -10,18 +18,12 @@ Speeds up item transfers on Project Zomboid Build 42 **multiplayer** servers wit
 2. On every item transfer, the server divides the vanilla transfer duration by that speed.
 3. Weight, traits, capacity checks, transaction validation, packets and other timed actions stay vanilla.
 
-## Who needs it
-
-- **SP**: inert.
-- **MP Host**: install ZombieBuddy, enable QuickTransfer, and set Speed in Sandbox Options.
-- **MP Client**: subscribe to QuickTransfer and ZombieBuddy on Steam Workshop; no settings needed.
-
 ## Install & configure
 
-- **Steam Workshop**: subscribe to QuickTransfer and ZombieBuddy, then enable both in the server's mod list.
-- **Sandbox Options → QuickTransfer → Speed**: integer, default `1`, range `1`–`1000`.
-  - `1` = vanilla, `2` = 2x faster, `1000` = 1000x faster.
-  - Takes effect when the server/world starts; missing or unreadable values fall back to `1`. No local files are read or written.
+1. Subscribe to QuickTransfer and ZombieBuddy on Steam Workshop, then enable both in the server's mod list.
+2. Copy `ProjectZomboid64.bat` to `...\steamapps\common\ProjectZomboid\` (next to `ProjectZomboid64.exe`).
+3. Select **Alternate Launch** in Steam.
+4. Set **Sandbox Options → QuickTransfer → Speed** (integer, `1`–`1000`, default `1`).
 
 ## Uninstall
 
