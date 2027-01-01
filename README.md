@@ -1,8 +1,10 @@
-English | [简体中文](README.zh.md)
-
 <p align="center"><img src="workshop/Contents/mods/QuickTransfer/42/icon.png" width="96" alt="QuickTransfer icon"></p>
 
 # QuickTransfer
+
+English | [简体中文](README.zh.md)
+
+[![GitHub](https://img.shields.io/badge/GitHub-QuickTransfer-181717?style=plastic&logo=github)](https://github.com/AliceRemake/QuickTransfer) [![Release](https://img.shields.io/github/v/release/AliceRemake/QuickTransfer?style=plastic)](https://github.com/AliceRemake/QuickTransfer/releases/latest) [![License](https://img.shields.io/github/license/AliceRemake/QuickTransfer?style=plastic)](LICENSE)
 
 Speeds up item transfers on Project Zomboid Build 42 **multiplayer** servers with one server-side speed multiplier.
 

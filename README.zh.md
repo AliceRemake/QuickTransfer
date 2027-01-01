@@ -1,8 +1,10 @@
-[English](README.md) | 简体中文
-
 <p align="center"><img src="workshop/Contents/mods/QuickTransfer/42/icon.png" width="96" alt="QuickTransfer 图标"></p>
 
 # QuickTransfer
+
+[English](README.md) | 简体中文
+
+[![GitHub](https://img.shields.io/badge/GitHub-QuickTransfer-181717?style=plastic&logo=github)](https://github.com/AliceRemake/QuickTransfer) [![Release](https://img.shields.io/github/v/release/AliceRemake/QuickTransfer?style=plastic)](https://github.com/AliceRemake/QuickTransfer/releases/latest) [![License](https://img.shields.io/github/license/AliceRemake/QuickTransfer?style=plastic)](LICENSE)
 
 通过一个服务端速度倍率，加快 Project Zomboid Build 42 **多人**服务器上的物品转移。
 
