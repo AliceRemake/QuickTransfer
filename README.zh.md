@@ -38,3 +38,37 @@
 ## 许可证
 
 [MIT](LICENSE) © 2026 AliceRemake
+## 更新日志
+
+### 1.0.6
+
+- 将 Steam 创意工坊说明以 BBCode 形式移入 `workshop/workshop.txt`，并移除 `workshop.bbcode`。
+- 在 `workshop.txt` 中添加创意工坊物品 ID。
+- 为两个 README 添加更新日志。
+
+### 1.0.5
+
+- 在 `ProjectZomboid64.bat.txt` 中以分离方式启动游戏，使控制台窗口关闭。
+- 移除重复的 `workshop/ProjectZomboid64.bat`。
+
+### 1.0.4
+
+- 将启动器模板重命名为 `ProjectZomboid64.bat.txt`。
+
+### 1.0.3
+
+- 将启动器模板移入模组版本文件夹。
+- 更新 Steam 创意工坊安装路径。
+
+### 1.0.2
+
+- 更新模组元数据。
+
+### 1.0.1
+
+- 修订 README 安装步骤和适用对象说明。
+- 添加启动器设置说明。
+
+### 1.0.0
+
+- 初始版本。

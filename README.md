@@ -38,3 +38,38 @@ Disable or remove QuickTransfer in the server's mod list.
 ## License
 
 [MIT](LICENSE) © 2026 AliceRemake
+
+## Changelog
+
+### 1.0.6
+
+- Moved the Steam Workshop description into `workshop/workshop.txt` as BBCode and removed `workshop.bbcode`.
+- Added the Workshop item ID to `workshop.txt`.
+- Added changelogs to both READMEs.
+
+### 1.0.5
+
+- Launched the game detached in `ProjectZomboid64.bat.txt` so the console window closes.
+- Removed the duplicate `workshop/ProjectZomboid64.bat`.
+
+### 1.0.4
+
+- Renamed the launcher template to `ProjectZomboid64.bat.txt`.
+
+### 1.0.3
+
+- Moved the launcher template into the mod version folder.
+- Updated the Steam Workshop install path.
+
+### 1.0.2
+
+- Updated mod metadata.
+
+### 1.0.1
+
+- Revised README install steps and audience section.
+- Added launcher setup instructions.
+
+### 1.0.0
+
+- Initial release.
